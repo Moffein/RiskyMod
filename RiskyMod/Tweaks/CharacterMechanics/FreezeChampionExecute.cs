@@ -71,7 +71,7 @@ namespace RiskyMod.Tweaks.CharacterMechanics
         private float GetExecuteThreshold(float executeTreshold, HealthComponent self)
         {
             float multiplier = 1f;
-            if (self.body.isPlayerControlled)
+            if (self.body.isPlayerControlled || self.body.bodyIndex == DLC4Content.BodyPrefabs.SacrificeBody.bodyIndex || self.body.IsDrone)
             {
                 multiplier = 0f;
             }
