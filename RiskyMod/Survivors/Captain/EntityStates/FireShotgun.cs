@@ -138,7 +138,8 @@ namespace EntityStates.RiskyMod.Captain
 				return;
 			}
 
-			Ray aimRay = inputBank.GetAimRay();
+            InputBankTest.AimRayInfo aimRayInfo = inputBank.GetCameraAimRay();
+            Ray aimRay = aimRayInfo.ray;
 
             int pelletsToShoot = pelletsRemaining;
             if (pelletsRemaining > FireShotgun.maxPellets)

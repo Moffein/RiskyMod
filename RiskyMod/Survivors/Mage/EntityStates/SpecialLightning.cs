@@ -68,9 +68,10 @@ namespace EntityStates.RiskyMod.Mage
 			if (NetworkServer.active)
             {
 				string muzzleToUse = rightMuzzle ? "MuzzleRight" : "MuzzleLeft";
-				Ray aimRay = base.GetAimRay();
+                InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+                Ray aimRay = aimRayInfo.ray;
 
-				Vector3 lightningOrigin = aimRay.origin;
+                Vector3 lightningOrigin = aimRay.origin;
 				if (this.leftMuzzleTransform && this.rightMuzzleTransform)
 				{
 					if (rightMuzzle)

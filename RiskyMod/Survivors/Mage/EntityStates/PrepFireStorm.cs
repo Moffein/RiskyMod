@@ -40,8 +40,9 @@ namespace EntityStates.RiskyMod.Mage.Weapon
 		{
 			if (this.areaIndicatorInstance)
 			{
-				Ray aimRay = base.GetAimRay();
-				Vector3 aimPos = aimRay.origin + aimRay.direction * maxDistance;
+                InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+                Ray aimRay = aimRayInfo.ray;
+                Vector3 aimPos = aimRay.origin + aimRay.direction * maxDistance;
 				RaycastHit raycastHit = default(RaycastHit);
 				if (Util.CharacterRaycast(base.gameObject, aimRay, out raycastHit, maxDistance, LayerIndex.CommonMasks.bullet, QueryTriggerInteraction.UseGlobal))
 				{

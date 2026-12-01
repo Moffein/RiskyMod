@@ -39,8 +39,9 @@ namespace EntityStates.RiskyMod.Mage.Weapon
 			{
 				float num = PrepIceWall.maxDistance;
 				float num2 = 0f;
-				Ray aimRay = base.GetAimRay();
-				RaycastHit raycastHit;
+                InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+                Ray aimRay = aimRayInfo.ray;
+                RaycastHit raycastHit;
 				if (Physics.Raycast(CameraRigController.ModifyAimRayIfApplicable(aimRay, base.gameObject, out num2), out raycastHit, num + num2, LayerIndex.world.mask))
 				{
 					this.areaIndicatorInstance.transform.position = raycastHit.point;

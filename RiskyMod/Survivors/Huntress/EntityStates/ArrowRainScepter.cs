@@ -38,13 +38,20 @@ namespace EntityStates.RiskyMod.Huntress
 			if (this.areaIndicatorInstance)
 			{
 				float maxDistance = 1000f;
-				RaycastHit raycastHit;
-				if (Physics.Raycast(base.GetAimRay(), out raycastHit, maxDistance, LayerIndex.world.mask))
-				{
-					this.areaIndicatorInstance.transform.position = raycastHit.point;
-					this.areaIndicatorInstance.transform.up = raycastHit.normal;
-				}
-			}
+
+                InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+                ref Ray aimRay = ref aimRayInfo.ray;
+                if (aimRayInfo.Raycast(out var hit, maxDistance))
+                {
+                    areaIndicatorInstance.transform.position = hit.point;
+                    areaIndicatorInstance.transform.up = hit.normal;
+                }
+                else
+                {
+                    areaIndicatorInstance.transform.position = aimRay.GetPoint(maxDistance);
+                    areaIndicatorInstance.transform.up = Vector3.up;
+                }
+            }
 		}
 
 		public override void Update()

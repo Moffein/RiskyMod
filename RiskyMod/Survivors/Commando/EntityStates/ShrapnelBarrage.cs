@@ -39,8 +39,9 @@ namespace EntityStates.RiskyMod.Commando
 
 		private void FireBullet()
 		{
-			Ray aimRay = base.GetAimRay();
-			if (this.modelAnimator)
+            InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+            Ray aimRay = aimRayInfo.ray;
+            if (this.modelAnimator)
 			{
 				if (ShrapnelBarrage.effectPrefab)
 				{

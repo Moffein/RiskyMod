@@ -3,6 +3,7 @@ using RiskyMod.Survivors.Bandit2;
 using RiskyMod.Survivors.Bandit2.Components;
 using RoR2;
 using RoR2.Skills;
+using System;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 namespace EntityStates.RiskyMod.Bandit2.Revolver
@@ -26,7 +27,10 @@ namespace EntityStates.RiskyMod.Bandit2.Revolver
         {
             shotsFired++;
             Util.PlaySound(attackSoundString, base.gameObject);
-            Ray aimRay = base.GetAimRay();
+
+            InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+            Ray aimRay = aimRayInfo.ray;
+
             base.StartAimMode(aimRay, 2f, false);
             string muzzleName = "MuzzlePistol";
             bool playAnim = true;

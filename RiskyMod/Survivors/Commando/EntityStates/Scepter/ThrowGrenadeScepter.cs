@@ -11,7 +11,8 @@ namespace EntityStates.RiskyMod.Commando.Scepter
         {
             base.OnEnter();
             this.duration = baseDuration / this.attackSpeedStat;
-            Ray aimRay = base.GetAimRay();
+            InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+            Ray aimRay = aimRayInfo.ray;
             base.StartAimMode(aimRay, 2f, false);
             if (base.GetModelAnimator())
             {
@@ -30,7 +31,8 @@ namespace EntityStates.RiskyMod.Commando.Scepter
                 //This version is throw 1 + 4 at once, no damage penalty and half knockback on the extra grenades
                 for (int i = 0; i < 4; i++)
                 {
-                    aimRay = base.GetAimRay();
+                    aimRayInfo = GetCameraAimRay();
+                    aimRay = aimRayInfo.ray;
                     aimRay.direction = Util.ApplySpread(aimRay.direction, 7f, 15f, 1f, 1f, 0f, pitchBonus);// base.projectilePitchBonus
                     ProjectileManager.instance.FireProjectile(projectilePrefab, aimRay.origin, Util.QuaternionSafeLookRotation(aimRay.direction), base.outer.gameObject, base.damageStat * damageCoefficient, force * 0.5f, isCrit, DamageColorIndex.Default, null, -1f);
                 }

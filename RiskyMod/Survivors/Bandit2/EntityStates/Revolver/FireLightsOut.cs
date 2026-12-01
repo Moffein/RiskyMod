@@ -13,8 +13,9 @@ namespace EntityStates.RiskyMod.Bandit2.Revolver
 		{
 			base.OnEnter();
 			base.AddRecoil(-3f * recoilAmplitude, -4f * recoilAmplitude, -0.5f * recoilAmplitude, 0.5f * recoilAmplitude);
-			Ray aimRay = base.GetAimRay();
-			base.StartAimMode(aimRay, 2f, false);
+            InputBankTest.AimRayInfo aimRayInfo = GetCameraAimRay();
+            Ray aimRay = aimRayInfo.ray;
+            base.StartAimMode(aimRay, 2f, false);
 			string muzzleName = "MuzzlePistol";
 			Util.PlaySound(attackSoundString, base.gameObject);
 
