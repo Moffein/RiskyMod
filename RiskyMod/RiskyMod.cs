@@ -86,6 +86,7 @@ namespace RiskyMod
     [BepInDependency("com.Moffein.RiskySkills", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.RiskySleeps.MithrixWank", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.Moffein.DebloatedSeeker", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("com.Moffein.BetterVoidFields", BepInDependency.DependencyFlags.SoftDependency)]
     #endregion
 
     [BepInDependency("com.RiskyLives.SneedHooks")]
@@ -211,6 +212,7 @@ namespace RiskyMod
             SoftDependencies.RiskyMithrixLoaded = BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey("com.RiskyLives.RiskyMithrix");
             SoftDependencies.RiskySkillsLoaded = BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey("com.Moffein.RiskySkills");
             SoftDependencies.AdditiveExecutesLoaded = BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey("com.Moffein.AdditiveExecutes");
+            SoftDependencies.BetterVoidFieldsLoaded = BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey("com.Moffein.BetterVoidFields");
         }
 
         private void CheckDependencies()
@@ -316,6 +318,14 @@ namespace RiskyMod
             {
                 Debug.Log("RiskyMod: Disabling Stage 5 Lunar Golems because MithrixWank is loaded.");
                 LunarGolemSkyMeadow.enabled = false;
+            }
+
+            if (SoftDependencies.BetterVoidFieldsLoaded)
+            {
+                Debug.Log("RiskyMod: Disablign Void Fields changes because BetterVoidFields is loaded.");
+                VoidFieldsCore.enabled = false;
+                VoidFields.LargerHoldout.enabled = false;
+                VoidFields.ReduceHoldoutCount.enabled = false;
             }
         }
 

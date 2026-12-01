@@ -52,6 +52,8 @@ namespace RiskyMod
         public static bool RiskyMithrixLoaded = false;
         public static bool MithrixWankLoaded = false;
 
+        public static bool BetterVoidFieldsLoaded = false;
+
         public static void LinearDamage_DisableWatch()
         {
             if (LinearDamageLoaded) LinearDamage_DisableWatchInternal();
