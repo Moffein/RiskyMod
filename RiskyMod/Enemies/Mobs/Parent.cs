@@ -45,7 +45,7 @@ namespace RiskyMod.Enemies.Mobs
 
         private void SlamFalloff()
         {
-            IL.EntityStates.ParentMonster.GroundSlam.FixedUpdate += (il) =>
+            IL.EntityStates.ParentMonster.GroundSlam.DoAttackAuthority += (il) =>
             {
                 ILCursor c = new ILCursor(il);
                 if (c.TryGotoNext(

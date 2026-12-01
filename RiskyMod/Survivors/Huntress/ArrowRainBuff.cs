@@ -25,12 +25,12 @@ namespace RiskyMod.Survivors.Huntress
             Content.Content.projectilePrefabs.Add(arrowRainObject);
 
             ProjectileDotZone arrowDotZone = arrowRainObject.GetComponent<ProjectileDotZone>();
-            arrowDotZone.overlapProcCoefficient = 0.7f;
+            //arrowDotZone.overlapProcCoefficient = 0.7f;
             arrowDotZone.damageCoefficient = 1f / 3f; //Adjusts DPS value to match the entitystate damagecoefficient
 
-            HitBox hb = arrowRainObject.GetComponentInChildren<HitBox>();
+            /*HitBox hb = arrowRainObject.GetComponentInChildren<HitBox>();
             hb.transform.localPosition += 0.5f * Vector3.up;
-            hb.transform.localScale = new Vector3(hb.transform.localScale.x, 2f * hb.transform.localScale.y, hb.transform.localScale.z);
+            hb.transform.localScale = new Vector3(hb.transform.localScale.x, 2f * hb.transform.localScale.y, hb.transform.localScale.z);*/
 
             SneedUtils.SneedUtils.SetAddressableEntityStateField("RoR2/Base/Huntress/EntityStates.Huntress.ArrowRain.asset", "damageCoefficient", "4.2");
             SneedUtils.SneedUtils.SetAddressableEntityStateField("RoR2/Base/Huntress/EntityStates.Huntress.ArrowRain.asset", "projectilePrefab", ArrowRainBuff.arrowRainObject);
